@@ -197,9 +197,11 @@ DECISION adopt: <what changes in the plan, and which checked claim caused it> | 
 
 - One `round` entry for every round that ran, including a failed one. Do not merge rounds, and do
   not report only the last one.
-- **Quote verbatim, do not only summarize:** include short verbatim quotes from each oracle's reply
-  (its restatement, key claim/disagreement, and any non-`none` `BRIEF VENT`) and from the checked
-  source in `VERIFY`. If a report can be written without reading the replies, reading gets skipped.
+- **Quote-first, do not only summarize:** quote the oracles' own words verbatim — generous 2–3
+  sentence blocks for key claims/disagreements (rewording injects host bias, and atomized snippets
+  lose the reasoning), plus verbatim quotes for each restatement, any non-`none` `BRIEF VENT`, and
+  the checked source in `VERIFY`. If a report can be written without reading the replies, reading
+  gets skipped.
 - Write `none` where it is true. `new perspective: none` with `disagreement: none` is a failed
   round, also when there are refinements; report it as one.
 - A single round with a failed check and no repair is reported as a failed consultation, with the
