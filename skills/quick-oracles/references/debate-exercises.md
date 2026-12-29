@@ -76,7 +76,13 @@ When trying exercises across consultations, tag the review file with `exercises:
 
 | exercise | `+` | `-` | notes |
 |---|---:|---:|---|
-| *(TODO: record first runs here)* | 0 | 0 | — |
+| Unmoved-Axes Audit + Control Theory + Pseudocode | 1 | 0 | 2026-12-29 `brainstorm_v2`: surfaced bisimulation/decision-event axes & unbiased `D=(R11-R21)(R12-R22)` in clash |
+| Goal Factoring + Info Theory + LaTeX | 1 | 0 | 2026-12-29 `brainstorm_v2`: surfaced thought-history editing (`keep/drop/rewind`), caught omitted P1 result via vent |
+| Neutral-Parts + Minimal Toy Counterexample | 1 | 0 | 2026-12-29 `brainstorm_v2`: 2D `x=(c,n)` toy proved `99.01% R^2 = 0% control` & out-of-support limit cleanly |
+| Pre-Mortem / Murphyjitsu | 1 | 0 | 2026-12-29 `iter39`: predicted exact truncation-detector confound confirmed 60s later by live `job 3429` (`44/48` `no_end_think`) + caught `Oracle 41.7% < indep 56.5%` |
+| Bayesian Hypothesis Table & `P(goal)` | 1 | 0 | 2026-12-29 `iter39`: crisp `30%/30%/15%/15%/10%` priors + `2x2` factorial LR test |
+| 2-Round Anonymized Clash + Non-Goals | 1 | 0 | 2026-12-29 `iter39`: eliminated prestige bias (Opus attacked its own R1 replicate subspace!), caught 4 real script bugs before full run, converged cleanly in C1 (no C2 needed) |
+| Unprimed baseline (`none`) | 1 | 0 | 2026-12-29 `iter39`: strong baseline (Astra still proposed cross-replicate sibling subspace), though missed truncation-detector confound that Pre-Mortem caught |
 
 ## Related council & multi-agent approaches
 
