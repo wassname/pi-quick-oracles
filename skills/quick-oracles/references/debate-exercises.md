@@ -1,8 +1,14 @@
-# Research Brainstorming & Debate Exercises
+# Research Brainstorming & Debate Exercises (Beta)
 
-An expansive menu of exercises to use in `BRIEF` (Round 1 framing) or `CLASH` (Round 2 discussion) when standard open questions produce echo, vague prose, or stuck thinking. Pick **one** exercise that targets the current failure mode — do not stack several at once.
+> **Status: Beta (not yet empirically tried).** Treat this menu as experimental and prune or revise exercises as we observe what actually improves consultations.
 
-These are also meant to be tested empirically: log which exercise ran in the review file and track whether it passed `ECHO`, surfaced a verified claim that changed `DECISION`, or exposed a hidden brief defect via `BRIEF VENT`.
+An expansive menu of exercises to use in `BRIEF` (Round 1 framing) or `CLASH` (Round 2 discussion) when standard open questions produce echo, vague prose, or stuck thinking.
+
+**Asymmetric assignment (preserve diversity of thought):**
+- **Rotate exercises per participant** rather than giving the whole panel the same exercise (for example: Oracle A gets *Pseudocode + Empiricist*, Oracle B gets *LaTeX + Information Theory*, Oracle C gets *Bayesian Hypothesis Table*).
+- **Give extra reference material to one participant only:** if you have a domain concept index, a field glossary, or a Bayesian-science guide, hand it to *one* oracle while keeping the others unprimed so they retain independent priors.
+
+Log which exercise each participant ran in the review file and track whether it passed `ECHO`, surfaced a verified claim that changed `DECISION`, or exposed a hidden brief defect via `BRIEF VENT`.
 
 ## 1. Representation & formalization shifts
 

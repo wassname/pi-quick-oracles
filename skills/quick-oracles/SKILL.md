@@ -292,9 +292,9 @@ the shared facts and each branch's question, and keep the first answers separate
 
 ## References
 
-- When a standard brief echoes, stays vague in prose, or stalls on a stuck research question, pick
-  one structured exercise (Pseudocode vs LaTeX, Dueling Jargon, Bayesian Hypothesis Table, Double
-  Crux, Blind Disambiguation, Unmoved Axes) from
+- When a standard brief echoes, stays vague in prose, or stalls on a stuck research question, try
+  structured exercises (beta, not yet tested empirically — rotate per participant, and give any
+  extra concept or Bayesian-science lens to one oracle only) from
   [references/debate-exercises.md](references/debate-exercises.md).
 - Primary source excerpts behind the debate and brainstorming rules:
   [references/sources/cfar_2022_debate_and_brainstorming.md](references/sources/cfar_2022_debate_and_brainstorming.md)
