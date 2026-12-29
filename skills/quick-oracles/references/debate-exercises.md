@@ -7,9 +7,9 @@ Examples of exercises to try in `BRIEF` (Round 1 framing) or `CLASH` (Round 2 di
 
 **Asymmetric assignment (preserve diversity of thought):**
 - **Rotate exercises per participant** rather than giving the whole panel the same exercise (for example: Oracle A gets *Pseudocode + Empiricist*, Oracle B gets *LaTeX + Information Theory*, Oracle C gets *Bayesian Hypothesis Table*).
-- **Give extra reference material to one participant only:** if you have a domain concept index, a field glossary, or a Bayesian-science guide, hand it to *one* oracle while keeping the others unprimed so they retain independent priors.
+- **Give extra reference material to one participant only:** if you have a project concept index, a subfield paper, or a methodology guide (e.g., Bayesian science), hand it to *one* oracle while keeping the others unprimed so they retain independent priors.
 
-Log which exercise each participant ran in the review file and track whether it passed `ECHO`, surfaced a verified claim that changed `DECISION`, or exposed a hidden brief defect via `BRIEF VENT`.
+Log which exercise each participant ran in the `BRIEF` row and track whether it passed `ECHO`, surfaced a verified claim that changed `DECIDE`, or exposed a brief defect via `BRIEF VENT`.
 
 ## 1. Representation & formalization shifts
 
@@ -17,10 +17,10 @@ Prose hides ambiguity and makes `VERIFY` expensive. Forcing different representa
 
 | Exercise | How to run it | Failure mode it breaks |
 |---|---|---|
-| **Pseudocode vs LaTeX** | Give Oracle A and Oracle B the same neutral brief. Require Oracle A to state its diagnosis and proposal as tensor-shaped pseudocode (`pseudopy`, exact shapes and test-time inputs); require Oracle B to formalize the same problem in LaTeX (objective, identifiability, bounds, gradients). | Exposes gaps between "sounds valid in math" and "which tensors actually exist at test time without privilege." |
+| **Pseudocode vs LaTeX** | Give Oracle A and Oracle B the same neutral brief. Ask Oracle A to express its diagnosis and proposal as concrete pseudocode (exact shapes, interfaces, and test-time inputs) and Oracle B to formalize the same problem in LaTeX (objective, identifiability, bounds, gradients). | Exposes gaps between "sounds valid in math" and "which inputs actually exist at test time without privilege." |
 | **Formalize before clashing** | Before running `CLASH`, ask each disagreeing oracle to compress its prose claim into one equation, invariant, or falsifiable `if-then` prediction. | Stops two models from arguing over rhetoric instead of mechanisms. |
-| **Neutral-parts restatement** *(CFAR: Functional Fixedness)* | Strip project codenames and method labels (`"Dreamer"`, `"J-lens"`, `"router"`) from the brief; describe only tensors, read/write sites, and measured numbers. Ask an outside-field oracle what problem this actually is. | Breaks functional fixedness caused by loaded method names. |
-| **Minimal toy counterexample** | Require each oracle to build the smallest 2-D or 3-state toy example where the current approach succeeds vs fails, with exact numbers. | Surfaces unstated assumptions (linearity, support overlap, rank) in half a page. |
+| **Neutral-parts restatement** *(CFAR: Functional Fixedness)* | Strip project codenames and method labels (e.g., `"our planner"`, `"the baseline lens"`, `"router"`) from the brief; describe only inputs, sites, and measured numbers. Ask an outside-field oracle what problem this actually is. | Breaks functional fixedness caused by loaded method names. |
+| **Minimal toy counterexample** | Ask each oracle to build the smallest 2-D or 3-state toy example where the current approach succeeds vs fails, with exact numbers. | Surfaces unstated assumptions (linearity, support overlap, rank) in half a page. |
 
 ## 2. Dueling lenses & orthogonal field jargon
 
@@ -28,17 +28,17 @@ Standard multi-family panels still share generic ML blog priors. Assigning disti
 
 | Exercise | How to run it | Failure mode it breaks |
 |---|---|---|
-| **Dueling Jargon** *(per-project subfields)* | Most research projects draw on 2–3 different subfields or prior papers that use different vocabularies and concepts (for example, control theory vs world models vs information theory vs experimental statistics). Send the same neutral brief to 2–3 oracles, assigning each **one** of the project's influencing subfields (and optionally its relevant paper excerpt or field glossary) and asking it to diagnose and formalize strictly in that subfield's native terms. (If a project has no subfield list yet, pull contrasting vocabularies from `ml-debug/docs/JARGON.md`.) | Breaks single-prior tunnel vision and lets each influencing subfield's real machinery surface instead of averaging them into generic ML prose. |
+| **Dueling Jargon** *(per-project subfields)* | Most research projects draw on 2–3 different subfields or prior papers that use different vocabularies and concepts (for example, control theory vs world models vs information theory vs experimental statistics). Send the same neutral brief to 2–3 oracles, assigning each **one** of the project's influencing subfields (and optionally a matching paper excerpt or glossary) to diagnose and formalize the problem in that subfield's native concepts. | Breaks single-prior tunnel vision and lets each influencing subfield's real machinery surface instead of averaging them into generic prose. |
 | **Empiricist vs Theoretician** | Oracle A argues as a pure empiricist (assumes bug, leakage, confound, metric saturation, or sample noise until ruled out by raw records). Oracle B argues as a pure theoretician (assumes a geometric, statistical, or identifiability barrier even with infinite bug-free data). | Prevents premature theorizing over buggy runs *and* prevents endless tweaking of a theoretically blocked method. |
 | **Steelman vs Scrap-It** | Oracle A builds the strongest case for the current approach plus the one measurement that would prove it. Oracle B assumes the current approach is a dead end and must propose a replacement that still meets the user's real goal. | Counters host confirmation bias and politeness bias. |
 
 ## 3. Bayesian & statistical belief-updating
 
-Useful when evidence is noisy, weak, or spread across many small runs — aligns directly with `ml-debug-scout`'s `P(goal)` tracking.
+Useful when evidence is noisy, weak, or spread across many small runs (pairs well with tracking `P(goal)` over time).
 
 | Exercise | How to run it | Failure mode it breaks |
 |---|---|---|
-| **Bayesian Hypothesis Table & `P(goal)`** | Require each oracle to list 3–5 mutually exclusive hypotheses (always including `Bug / Eval Confound` and `Unknown`), assign prior probabilities summing to 100% plus `P(goal \| current path)`, and compute the qualitative likelihood ratio $P(E \mid H_i) / P(E \mid H_j)$ for the single cheapest discriminating test. | Replaces verbal hedges (*"serious possibility"* — Sherman Kent's 20%–80% trap) with checkable probability updates and expected information gain. |
+| **Bayesian Hypothesis Table & `P(goal)`** | Ask an oracle to list competing hypotheses (including a bug/confound and an `Unknown` share), assign priors summing to 100% plus `P(goal \| current path)`, and estimate the likelihood ratio $P(E \mid H_i) / P(E \mid H_j)$ for the cheapest discriminating test. | Replaces verbal hedges (*"serious possibility"* — Sherman Kent's 20%–80% trap) with checkable probability updates and expected information gain. |
 | **Stacked Weak Evidence & Correlation Audit** *(Irving 2026: Hidden Correlations)* | Feed all small, noisy prior results and ask the oracle to evaluate them as stacked weak evidence: which clues are genuinely independent vs correlated copies of the same confound (the jury-trial trap), and what is the combined update to `P(goal)`? | Stops hosts from either dismissing weak signals completely *or* double-counting correlated runs as independent confirmation. |
 | **Pre-Mortem / Murphyjitsu** *(CFAR: Inner Simulator)* | *"Assume it is two weeks from now and our planned run failed despite falling training loss. Write the exact post-mortem of what went wrong, ranked by probability, and the cheapest precondition that catches each one before training."* | Catches silent bugs, proxy Goodharting, and missing ceilings before burning compute. |
 
@@ -70,7 +70,7 @@ When trying exercises across consultations, tag the review file with `exercises:
 
 1. **Passed `ECHO` on Round 1?** (new mechanism/framing vs refinements only)
 2. **`BRIEF VENT` yield:** did it expose a real gap or leading bias in the brief?
-3. **Decision impact:** did a **verified** claim change `DECISION` (`adopt` or `reject/defer`) without derailing the main loop?
+3. **Decision impact:** did a **verified** claim change `DECIDE` (`adopt` or `reject/defer`) without derailing the main loop?
 4. **Cost:** rounds and tokens spent to reach a verified crux.
 
 | exercise | `+` | `-` | notes |

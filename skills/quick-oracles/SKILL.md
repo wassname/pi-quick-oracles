@@ -46,9 +46,9 @@ return quote_first_summary(replies, verified) + report_block(rounds, decision)
 - State the **real project goal, active loop, and constraints** in the user's words so readers see what is core work versus a side probe.
 - Give **observations separate from interpretation**: describe components neutrally (inputs, sites, numbers rather than loaded method labels) and include an **already measured** list from the journal and logs, plus evidence against your current view.
 - Write background claims as hypotheses (`"X may cause Y"`), withhold your diagnosis and other oracles' replies, and mark any quoted user opinions as claims under test.
-- Ask each oracle to: (a) **restate the problem** in its own words first, (b) propose **other ways to see the problem** (*"What would explain this if our explanation is wrong?"*, *"What do all our attempts have in common — what axes are we not moving on?"*, *"How would another field state this?"*), and (c) end with an unscored **`BRIEF VENT:`** line (or `none`) flagging too little context or leading/narrow framing.
+- Ask each oracle to: (a) **restate the problem** in its own words first, (b) propose **other ways to see the problem** (for example: *"What would explain this if our explanation is wrong?"*, *"What do all our attempts have in common — what axes are we not moving on?"*, *"How would another field state this?"*), and (c) end with an unscored **`BRIEF VENT:`** line (or `none`) flagging too little context or leading/narrow framing.
 - Name the exact files to read and tell the oracle to stay within them so it does not burn its token budget exploring.
-- **Assign at least one concrete exercise from [references/debate-exercises.md](references/debate-exercises.md)** (read it before sending a panel or stuck-problem brief): rotate exercises per participant so they attack the problem from orthogonal lenses, and give any extra concept or Bayesian-science doc to one oracle only.
+- **Assign at least one concrete exercise from [references/debate-exercises.md](references/debate-exercises.md)** (read it before sending a panel or stuck-problem brief): pick or adapt an exercise per participant so they attack the problem from orthogonal lenses, and give any extra domain, concept, or methodology doc to one oracle only.
 
 | leading | neutral |
 |---|---|
@@ -67,10 +67,10 @@ return quote_first_summary(replies, verified) + report_block(rounds, decision)
   ```
 - Consult one oracle at an uncertain branch, or several model families for independent perspectives. Keep separate branch questions independent on Round 1.
 
-### 3. Check `ECHO`, `COMPREHENSION / SCATTER`, and `BRIEF VENT`
+### 3. Check `ECHO`, `COMPRE` (comprehension & scatter), and `BRIEF VENT`
 
 - **`ECHO` (too little disagreement):** classify each claim as *restatement*, *refinement* (same method tuned), or *new perspective* (different mechanism, framing, field concept, or unpredicted observation). Mark `FAILED TO BRAINSTORM` when replies contain only restatements, refinements, or picks from an option menu. State every new perspective in its strongest form before judging it.
-- **`COMPREHENSION / SCATTER` (too much or off-goal disagreement):** read every reply in full and compare each restatement and mechanism against code, papers, or a small example. Mark `FAILED TO INFORM` if any single reader misreads a concept, or `FAILED TO ANCHOR` if readers talk past each other or drift onto off-goal side probes.
+- **`COMPRE` (too much or off-goal disagreement):** read every reply in full and compare each restatement and mechanism against code, papers, or a small example. Mark `FAILED TO INFORM` if any single reader misreads a concept, or `FAILED TO ANCHOR` if readers talk past each other or drift onto off-goal side probes.
 - **`BRIEF VENT`:** read every non-`none` vent as a direct lead for `REPAIR` and quote it to the user (`none` is not clearance).
 
 ### 4. `REPAIR` or `CLASH`
@@ -104,7 +104,7 @@ Present generous verbatim quotes (2–3 sentences) of the key oracle claims and 
 ## References
 
 - Worked 2-round example, provider-credit fallback routing, and `4,000`/`2,000` token-budget rules: read [references/routing-and-examples.md](references/routing-and-examples.md) when a provider fails, credits run out, or you need a worked report example.
-- Beta menu of research brainstorming & debate exercises (rotate per participant; give any extra concept or Bayesian-science lens to one oracle only): read [references/debate-exercises.md](references/debate-exercises.md) when a brief echoes, stays vague in prose, or stalls on a stuck problem.
+- Beta starting menu of research brainstorming & debate exercises (rotate or adapt per participant; give any extra domain or methodology reference to one oracle only): read [references/debate-exercises.md](references/debate-exercises.md) before sending a panel or stuck-problem brief.
 - Primary source excerpts behind these rules: [references/sources/cfar_2022_debate_and_brainstorming.md](references/sources/cfar_2022_debate_and_brainstorming.md) and [references/sources/irving_2026_obstacles_to_scalable_oversight.md](references/sources/irving_2026_obstacles_to_scalable_oversight.md).
 
 <!-- First version: Pi/OpenAI. Rewritten 2026-11-16 by Claude (PI, Fable). Refactored 2026-12-29 by AGY/Gemini into a short runbook with a loop overview, progressive disclosure into references/, headless Pi CLI command, BRIEF VENT, SCATTER/CLASH, and 3-part DECISION. -->
