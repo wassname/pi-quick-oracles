@@ -84,29 +84,17 @@ return quote_first_summary(replies, verified) + report_block(rounds, decision)
 
 ## Required report block
 
-Present generous verbatim quotes (2–3 sentences) of the key oracle claims and verified findings above this block, then include one `round` entry per round that ran (keep the full briefs, replies, and block in the review file):
+Present generous verbatim quotes (2–3 sentences) of the key oracle claims and verified findings above this table, then include one block of rows per round that ran (keep the full briefs, replies, and table in the review file):
 
-```text
-quick-oracles: <n> rounds
-round 1  <model A>, <model B>; brief: <path>
-         BRIEF          my view in the brief: "<quote>" | withheld
-                        user's views in the reading: marked as claims under test | not present
-         ECHO           new perspective: <oracle> "<different mechanism, framing, or concept>" | none
-                        refinements only: "<adjustment of current approach>" | none
-                        disagreement: <A> "<quote>" against <B or me> "<quote>" | none
-                        passed | FAILED TO BRAINSTORM
-         COMPREHENSION  <oracle> restated the problem as "<verbatim quote>": correct | wrong: <what>, per <file:line>
-                        vents: <oracle> "<verbatim quote>" | none
-                        scatter/off-goal: none | "<where readers talked past each other or drifted off goal>"
-                        passed | FAILED TO INFORM | FAILED TO ANCHOR
-         VERIFY         "<verbatim claim>" checked against <file:line or computation> ("<source quote>"): holds | does not hold | not checked
-         REPAIR         for round 2: removed "<text>"; added <observation or source>; fresh readers <models>
-                        | none needed | not repaired: <reason>
-round 2  ...            (or: clash 1  <model A> <-> <model B>; not independent; <double crux / what shifted>)
-DECISION adopt: <what changes in the main plan, and which verified claim caused it> | none
-         reject/defer: <oracle suggestions or side probes declined, and why> | none
-         main loop: <what stays running / why it was or was not paused>
-```
+| # | check | result |
+|:--|:--|:--|
+| 1 | `BRIEF` | `<model A>, <model B>` (`<brief path>`); my view: `<quote \| withheld>`; user views: `<under test \| none>` |
+| 1 | `ECHO` | new: `<oracle> "<quote>" \| none`; refinements: `<quote \| none>`; split: `<A> vs <B/me> \| none` -> **`passed \| FAILED TO BRAINSTORM`** |
+| 1 | `COMPRE` | restatement: `<oracle> "<quote>" (ok \| wrong per file:line)`; vents: `<oracle> "<quote>" \| none`; scatter: `<issue \| none>` -> **`passed \| FAILED TO INFORM \| FAILED TO ANCHOR`** |
+| 1 | `VERIFY` | `"<claim>"` vs `<file:line>` (`"<source quote>"`) -> **`holds \| fails \| not checked`** |
+| 1 | `REPAIR` | `<removed X; added Y; fresh readers Z \| none needed \| not repaired: reason>` |
+| C1 | `CLASH` | *(optional, non-independent)* `<A> <-> <B>`: double crux `<if-then + test>`; shifted: `<what>` |
+| — | `DECIDE` | **adopt:** `<change + verified claim \| none>`; **reject/defer:** `<declined items + why \| none>`; **main loop:** `<what stays running>` |
 
 - Quote verbatim from each reply (restatement, key claim, any non-`none` `BRIEF VENT`) and checked sources; if a report can be written without reading, reading gets skipped.
 - Report every failed or unrepaired round explicitly (`none` where true; never write "the oracles agree", "consensus", or "3 of 4 oracles", and never report oracle credence as evidence).
