@@ -6,7 +6,7 @@
 Examples of exercises to try in `BRIEF` (Round 1 framing) or `CLASH` (Round 2 discussion) when standard open questions produce echo, vague prose, or stuck thinking. Treat this as a starting menu, not an authoritative list — invent or adapt exercises to fit the project.
 
 **Asymmetric assignment (preserve diversity of thought):**
-- **Rotate exercises per participant** rather than giving the whole panel the same exercise (for example: Oracle A gets *Pseudocode + Empiricist*, Oracle B gets *LaTeX + Information Theory*, Oracle C gets *Bayesian Hypothesis Table*).
+- **Rotate exercises per participant — and optionally leave one participant with none:** rather than giving the whole panel the same exercise, assign distinct exercises to participants (e.g., Oracle A: none/unprimed baseline, Oracle B: *Pseudocode vs LaTeX* or *Empiricist*, Oracle C: *Bayesian Hypothesis Table*). Keeping one participant unprimed also lets you compare whether an exercise actually beat a plain brief.
 - **Give extra reference material to one participant only:** if you have a project concept index, a subfield paper, or a methodology guide (e.g., Bayesian science), hand it to *one* oracle while keeping the others unprimed so they retain independent priors.
 
 Log which exercise each participant ran in the `BRIEF` row and track whether it passed `ECHO`, surfaced a verified claim that changed `DECIDE`, or exposed a brief defect via `BRIEF VENT`.

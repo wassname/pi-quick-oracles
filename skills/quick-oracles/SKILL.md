@@ -48,7 +48,7 @@ return quote_first_summary(replies, verified) + report_block(rounds, decision)
 - Write background claims as hypotheses (`"X may cause Y"`), withhold your diagnosis and other oracles' replies, and mark any quoted user opinions as claims under test.
 - Ask each oracle to: (a) **restate the problem** in its own words first, (b) propose **other ways to see the problem** (for example: *"What would explain this if our explanation is wrong?"*, *"What do all our attempts have in common — what axes are we not moving on?"*, *"How would another field state this?"*), and (c) end with an unscored **`BRIEF VENT:`** line (or `none`) flagging too little context or leading/narrow framing.
 - Name the exact files to read and tell the oracle to stay within them so it does not burn its token budget exploring.
-- **Assign at least one concrete exercise from [references/debate-exercises.md](references/debate-exercises.md)** (read it before sending a panel or stuck-problem brief): pick or adapt an exercise per participant so they attack the problem from orthogonal lenses, and give any extra domain, concept, or methodology doc to one oracle only.
+- **Assign a concrete exercise from [references/debate-exercises.md](references/debate-exercises.md) to at least one participant** (read it before sending a panel or stuck-problem brief): rotate or adapt exercises across participants, keep one participant unprimed (no exercise) when you want an unguided baseline, and give any extra domain, concept, or methodology doc to one oracle only.
 
 | leading | neutral |
 |---|---|
