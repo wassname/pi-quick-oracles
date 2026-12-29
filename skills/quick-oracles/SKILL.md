@@ -62,8 +62,9 @@ One page, about 500 words. Request about one page back. Attach source excerpts a
    hypothesis is the question.
 7. The user's own opinions, when the oracle will read them (project instructions, quoted
    preferences): mark them as claims under test, and ask for the strongest case against each.
-8. Ask the oracle to restate the problem in its own words before it answers. COMPREHENSION reads
-   that restatement.
+8. Ask the oracle to restate the problem in its own words before it answers, and to end with an
+   unscored `BRIEF VENT:` line (or `none`) flagging anything leading, confusing, or missing in the
+   brief. COMPREHENSION reads both.
 9. Ask for other ways to see the problem, not for improvements to the current approach: "What
    would explain these observations if our explanation is wrong?", "How would a different field
    state this problem?", "Which question should we ask instead?". With several oracles, give each
@@ -114,6 +115,8 @@ Read every answer in full, including the confident ones. Check two failure modes
    different questions, inventing contradictory assumptions about missing context, or pulling onto
    side probes that ignore the real project goal or active constraints. Unproductive scatter means
    the brief under-specified the facts, scope, or decision at stake.
+3. **Brief vents:** Read every non-`none` `BRIEF VENT` as a direct lead for `REPAIR`, and quote it
+   to the user. (`none` is not clearance — models still smooth over gaps.)
 
 ### VERIFY
 
@@ -179,10 +182,11 @@ round 1  <model A>, <model B>; brief: <path>
                         refinements only: "<adjustment of the current approach>" | none
                         disagreement: <A> "<quote>" against <B or me> "<quote>" | none
                         passed | FAILED TO BRAINSTORM
-         COMPREHENSION  <oracle> restated the problem as "<quote>": correct | wrong: <what>, per <file:line>
+         COMPREHENSION  <oracle> restated the problem as "<verbatim quote>": correct | wrong: <what>, per <file:line>
+                        vents: <oracle> "<verbatim quote>" | none
                         scatter/off-goal: none | "<where readers talked past each other or drifted off goal>"
                         passed | FAILED TO INFORM | FAILED TO ANCHOR
-         VERIFY         "<claim>" checked against <file:line or computation>: holds | does not hold | not checked
+         VERIFY         "<verbatim claim>" checked against <file:line or computation> ("<source quote>"): holds | does not hold | not checked
          REPAIR         for round 2: removed "<text>"; added <observation or source>; fresh readers <models>
                         | none needed | not repaired: <reason>
 round 2  ...            (or: clash 1  <model A> <-> <model B>; not independent; <what shifted or stayed split>)
@@ -193,6 +197,9 @@ DECISION adopt: <what changes in the plan, and which checked claim caused it> | 
 
 - One `round` entry for every round that ran, including a failed one. Do not merge rounds, and do
   not report only the last one.
+- **Quote verbatim, do not only summarize:** include short verbatim quotes from each oracle's reply
+  (its restatement, key claim/disagreement, and any non-`none` `BRIEF VENT`) and from the checked
+  source in `VERIFY`. If a report can be written without reading the replies, reading gets skipped.
 - Write `none` where it is true. `new perspective: none` with `disagreement: none` is a failed
   round, also when there are refinements; report it as one.
 - A single round with a failed check and no repair is reported as a failed consultation, with the
@@ -214,6 +221,7 @@ round 1  gpt-6-astra, kimi-k3; brief: slop/briefs/20261116_why_small_gain.md
                         FAILED TO BRAINSTORM
          COMPREHENSION  astra restated the problem as "a lens fitted to predict later states": wrong:
                         the model is fitted to Qwen's gradient, per src/lucid3/probe_loss.py:41
+                        vents: kimi "brief omits the loss formula and gives only two options to pick from"
                         scatter/off-goal: none
                         FAILED TO INFORM
          VERIFY         not checked
@@ -227,6 +235,7 @@ round 2  glm-5.3, muse-spark-1.3; brief: slop/briefs/20261116_why_small_gain_v2.
                         disagreement: muse "the evaluation is too small to rank methods" against glm "the fit is the limit"
                         passed
          COMPREHENSION  both restatements correct
+                        vents: none
                         scatter/off-goal: none
                         passed
          VERIFY         "dose chosen on 2 items" checked against outputs/runs/<run>/calibration.json: holds
