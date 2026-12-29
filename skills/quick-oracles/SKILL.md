@@ -1,13 +1,14 @@
 ---
 name: quick-oracles
-description: "Runs iterative frontier-model consultations. Required reruns for echoed primer bias, no surprising insight or viable disagreement, and confused or unworkable answers. Finds alternate providers when credits run out."
+description: "Runs iterative frontier-model consultations for discussion: flags too-little (ECHO) and too-much/off-goal (COMPREHENSION/SCATTER) disagreement, runs bounded clash, and keeps host context and decision."
 ---
 
 # Quick oracles
 
-A consultation has two purposes: to obtain perspectives that you do not have, and to test whether
-your explanation of the problem can be understood. Each has one failure signal, and both failures
-are faults of the brief, not of the oracles.
+A consultation has three purposes: to spark genuine discussion that exposes perspectives you do not
+have, to test whether your explanation of the problem can be understood, and to help **you (the
+host)** make a better decision while keeping full project context. Both failure signals — too little
+disagreement and too much or off-goal disagreement — are faults of the brief, not of the oracles.
 
 > If the models have uniform opinions the setup failed to brainstorm. If they misunderstand it
 > failed to inform. -- wassname, 2026-11-16 (spelling corrected)
@@ -17,6 +18,13 @@ are faults of the brief, not of the oracles.
 
 Do not report that oracles agree. Agreement between readers of one brief measures the brief.
 Agreement with the user's stated view is the usual result of a brief that contains that view.
+
+You are the only agent that holds the full project context — the real goal, the history, the other
+tracks, and what a detour costs — so no one else can keep perspective, keep the work on track, or
+write a good brief. An oracle sees only the slice in your brief, and good communication takes a few
+iterations. Keep perspective at both ends: brief from the whole problem instead of only the last
+failed run, iterate the brief when it fails to brainstorm or inform, and weigh every answer against
+the full project before changing course.
 
 What counts as new: a different mechanism, a different way to state the problem, a concept from
 another field, or an observation that the current explanation does not predict. What does not
@@ -28,9 +36,10 @@ same method, one more control, a larger sample).
 | when | steps, in order |
 |---|---|
 | before you send a brief | BRIEF |
-| after every round of answers | ECHO, COMPREHENSION, VERIFY |
-| ECHO or COMPREHENSION failed | REPAIR, then a new round with fresh readers |
-| you report to the user | the block under [Your report](#your-report), one entry per round |
+| after every round of answers | ECHO, COMPREHENSION / SCATTER, VERIFY |
+| ECHO or COMPREHENSION / SCATTER failed | REPAIR, then a new round with fresh readers |
+| Round 1 passed with live competing claims that change the decision | CLASH (1 bounded peer-discussion round, optional) |
+| you decide and report to the user | DECIDE + the block under [Your report](#your-report), one entry per round |
 
 ## The steps
 
@@ -39,7 +48,8 @@ same method, one more control, a larger sample).
 One page, about 500 words. Request about one page back. Attach source excerpts and code separately.
 
 1. An open question. No list of options to choose from, and no preferred answer.
-2. The goal and the constraints, in the user's words.
+2. The real project goal, active loop, and constraints, in the user's words — so readers see what is
+   core work vs a side probe.
 3. Observations, separate from interpretation. Include an "already measured" list: every earlier
    result that bears on the question, with its numbers. Search the journal and the logs for them
    first. An oracle cannot use what the brief omits.
@@ -65,13 +75,13 @@ One page, about 500 words. Request about one page back. Attach source excerpts a
 | "We think the loss weights are unbalanced. Do you agree?" | "The slope error is 0.94 at step 1,000; the reference run had 0.92. What could cause this?" |
 | "Which is better, option A or option B?" | "What approaches could reach the goal under these constraints?" |
 
-### ECHO: did the brief fail to brainstorm?
+### ECHO: too little disagreement (did the brief fail to brainstorm?)
 
 List the main claims of each answer. Classify each one: restatement (the brief contained it),
 refinement (an adjustment of the current approach), or new perspective (a different mechanism,
 framing, concept or unpredicted observation). The round failed if no answer has a new perspective,
 and no answer disagrees with another answer or with you in a way that could be true. A round that
-returns only refinements failed.
+returns only refinements — or picks from an option menu in the brief — failed.
 
 A failed round is not consensus. Using several model families does not prevent it: all of them
 read the same brief.
@@ -83,20 +93,25 @@ Your own attachment to the current idea is the second cause of an echo. State ea
 perspective in its strongest form before you judge it. Do not answer it with the reasons why the
 current plan was chosen; check it (VERIFY).
 
-### COMPREHENSION: did the brief fail to inform?
+### COMPREHENSION / SCATTER: too much or off-goal disagreement (did the brief fail to inform?)
 
-Read every answer in full, including the confident ones. Compare each oracle's restatement, and
-the mechanism its recommendation relies on, with the paper, the code or a small worked example.
-Read the primary source yourself until you can explain the mechanism.
+Read every answer in full, including the confident ones. Check two failure modes:
 
-- One confused reader is sufficient to require investigation. A majority does not resolve a
-  misunderstanding.
-- An objection that rests on a mistaken concept is not evidence against the user's idea. Example:
-  "J-lens is sensitivity, not prediction" does not refute a proposal that uses its linearised
-  prediction of an intervention's effect. Identify the input, the target, the horizon and the
-  mapping before you judge the comparison.
-- Check that each recommended solution is internally coherent and can work under the user's
-  constraints.
+1. **Misunderstanding (`FAILED TO INFORM`):** Compare each oracle's restatement, and the mechanism
+   its recommendation relies on, with the paper, the code or a small worked example. Read the primary
+   source yourself until you can explain the mechanism.
+   - One confused reader is sufficient to require investigation. A majority does not resolve a
+     misunderstanding.
+   - An objection that rests on a mistaken concept is not evidence against the user's idea. Example:
+     "J-lens is sensitivity, not prediction" does not refute a proposal that uses its linearised
+     prediction of an intervention's effect. Identify the input, the target, the horizon and the
+     mapping before you judge the comparison.
+   - Check that each recommended solution is internally coherent and can work under the user's
+     constraints.
+2. **Off-goal scatter (`FAILED TO ANCHOR`):** Check whether readers are talking past each other on
+   different questions, inventing contradictory assumptions about missing context, or pulling onto
+   side probes that ignore the real project goal or active constraints. Unproductive scatter means
+   the brief under-specified the facts, scope, or decision at stake.
 
 ### VERIFY
 
@@ -104,22 +119,43 @@ A new claim is not yet a finding. Before you use one, check it against the sourc
 small computation, and record the check. For a disputed claim, send the quotation and the evidence
 to the oracle, request a revised assessment, and check the reply.
 
+### CLASH: bounded peer discussion (optional, 1 round max)
+
+When Round 1 passes `ECHO` and `COMPREHENSION / SCATTER` and leaves two or more viable, competing
+views that would change your decision, run **one** short discussion round so the views actually
+meet:
+
+- Send each oracle only short attributed claims from the other(s) plus the facts/quotes you checked
+  in `VERIFY` — never raw reasoning dumps or your preferred winner.
+- Ask each to state where the other is right, where it disagrees, and what single check or
+  observation would change its mind.
+- Label this round `CLASH` in the report; it is discussion, not independent evidence.
+
 ### REPAIR
 
 Change the brief, not the question to the same readers.
 
-- After a failed ECHO: compare the brief with the user's goals and the primary observations.
+- After a failed `ECHO`: compare the brief with the user's goals and the primary observations.
   Remove your diagnosis, loaded descriptions, the answer menu and assumed constraints. Add missing
   observations, source excerpts and evidence against your view. Keep the user's real constraints:
   widen the perspective, not the goal.
-- After a failed COMPREHENSION: correct the explanation of the concept and add the missing
-  context. Do not paste the desired verdict into the correction.
+- After a failed `COMPREHENSION / SCATTER`: correct the explanation of the concept, add the missing
+  observations, and state the real project goal, active loop, and scope boundary explicitly. Do not
+  paste the desired verdict into the correction.
 - Send the repaired brief to fresh readers that have not seen the earlier answers. A request to
   the same readers to defend their answers repeats the anchoring.
 
 Repeat until a round adds a checked, substantive perspective. If the budget or missing evidence
 prevents the repair, report a failed or incomplete consultation. An explicit one-shot request
 limits the number of calls, not the standard of evidence.
+
+### DECIDE: keep host perspective
+
+Separate **core changes** (what unblocks or improves the main goal) from **side probes** (narrow
+diagnostics that distract from the main search). Never let an oracle narrow your goal to what fit
+in the brief, pull an autonomous loop onto a side probe, or pause your work to wait on it unless a
+verified finding invalidates the main path. Record all three parts in `DECISION`: what you
+**adopt**, what you **reject/defer** (and why), and what stays running in the **main loop**.
 
 ## Your report
 
@@ -137,12 +173,15 @@ round 1  <model A>, <model B>; brief: <path>
                         disagreement: <A> "<quote>" against <B or me> "<quote>" | none
                         passed | FAILED TO BRAINSTORM
          COMPREHENSION  <oracle> restated the problem as "<quote>": correct | wrong: <what>, per <file:line>
-                        passed | FAILED TO INFORM
+                        scatter/off-goal: none | "<where readers talked past each other or drifted off goal>"
+                        passed | FAILED TO INFORM | FAILED TO ANCHOR
          VERIFY         "<claim>" checked against <file:line or computation>: holds | does not hold | not checked
          REPAIR         for round 2: removed "<text>"; added <observation or source>; fresh readers <models>
                         | none needed | not repaired: <reason>
-round 2  ...            (the same lines for every round that ran)
-DECISION <what changes in the plan, and which checked claim caused it> | nothing changes
+round 2  ...            (or: clash 1  <model A> <-> <model B>; not independent; <what shifted or stayed split>)
+DECISION adopt: <what changes in the plan, and which checked claim caused it> | none
+         reject/defer: <oracle suggestions or side probes declined, and why> | none
+         main loop: <what stays running / why it was or was not paused>
 ```
 
 - One `round` entry for every round that ran, including a failed one. Do not merge rounds, and do
@@ -153,11 +192,10 @@ DECISION <what changes in the plan, and which checked claim caused it> | nothing
   reason that the repair was not done.
 - Do not write "the oracles agree", "consensus", "independently confirmed" or "3 of 4 oracles".
 - Do not report an oracle's credence as evidence. Report the argument and your check of it.
-- Label follow-up answers and replies to peer answers as such; they are not independent of the
-  first round.
+- Label `CLASH` / follow-up answers and replies to peer answers as non-independent.
 - A rerun that you promised is not a rerun that you executed.
 
-Example of a failed first round and its repair:
+Example of a failed first round, its repair, and a host decision that keeps perspective:
 
 ```
 quick-oracles: 2 rounds
@@ -169,11 +207,12 @@ round 1  gpt-6-astra, kimi-k3; brief: slop/briefs/20261116_why_small_gain.md
                         FAILED TO BRAINSTORM
          COMPREHENSION  astra restated the problem as "a lens fitted to predict later states": wrong:
                         the model is fitted to Qwen's gradient, per src/lucid3/probe_loss.py:41
+                        scatter/off-goal: none
                         FAILED TO INFORM
          VERIFY         not checked
-         REPAIR         for round 2: removed my diagnosis and the two options; added the label formula
-                        and the table of earlier results; asked "what would explain this if our
-                        explanation is wrong?"; fresh readers glm-5.3 (sceptic), muse-spark-1.3 (control theory)
+         REPAIR         for round 2: removed my diagnosis and the two options; added the label formula,
+                        the real goal, and the table of earlier results; asked "what would explain this
+                        if our explanation is wrong?"; fresh readers glm-5.3 (sceptic), muse-spark-1.3 (control)
 round 2  glm-5.3, muse-spark-1.3; brief: slop/briefs/20261116_why_small_gain_v2.md
          BRIEF          my view in the brief: withheld
          ECHO           new perspective: glm "the dose is chosen on 2 items, so the comparison is dominated by dose noise"
@@ -181,9 +220,13 @@ round 2  glm-5.3, muse-spark-1.3; brief: slop/briefs/20261116_why_small_gain_v2.
                         disagreement: muse "the evaluation is too small to rank methods" against glm "the fit is the limit"
                         passed
          COMPREHENSION  both restatements correct
+                        scatter/off-goal: none
+                        passed
          VERIFY         "dose chosen on 2 items" checked against outputs/runs/<run>/calibration.json: holds
          REPAIR         none needed
-DECISION calibrate the dose on 8 items before the next comparison (from glm's claim, verified)
+DECISION adopt: calibrate the dose on 8 items before the next comparison (from glm's claim, verified)
+         reject/defer: muse's request to pause and build a new 200-item synthetic benchmark (side probe; doesn't unblock calibration)
+         main loop: keep the active sweep running on pueue and apply the 8-item calibration to the next iteration
 ```
 
 Keep the same record in the review file, with the brief of each round and each answer in full.
@@ -228,5 +271,6 @@ the shared facts and each branch's question, and keep the first answers separate
 
 <!-- First version: Pi/OpenAI. Rewritten 2026-11-16 by Claude (PI, Fable) at wassname's request as
 steps with a report block, after an agent reported "they agree with each other, and with your two
-points" as the result of a consultation. The content of the two failure checks, the routing rules
-and the budget is unchanged. Not yet tested on real consultations. -->
+points" as the result of a consultation. Revised 2026-12-29 by AGY/Gemini after auditing lucid_agy:
+added SCATTER (FAILED TO ANCHOR), optional bounded CLASH round, and explicit DECIDE (adopt /
+reject-defer / main loop) so hosts keep project context and do not pause on side probes. -->
