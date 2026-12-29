@@ -290,6 +290,17 @@ the shared facts and each branch's question, and keep the first answers separate
   replace signed or encrypted state with visible text, and do not change backends without
   saying so.
 
+## References
+
+- When a standard brief echoes, stays vague in prose, or stalls on a stuck research question, pick
+  one structured exercise (Pseudocode vs LaTeX, Dueling Jargon, Bayesian Hypothesis Table, Double
+  Crux, Blind Disambiguation, Unmoved Axes) from
+  [references/debate-exercises.md](references/debate-exercises.md).
+- Primary source excerpts behind the debate and brainstorming rules:
+  [references/sources/cfar_2022_debate_and_brainstorming.md](references/sources/cfar_2022_debate_and_brainstorming.md)
+  and
+  [references/sources/irving_2026_obstacles_to_scalable_oversight.md](references/sources/irving_2026_obstacles_to_scalable_oversight.md).
+
 <!-- First version: Pi/OpenAI. Rewritten 2026-11-16 by Claude (PI, Fable) at wassname's request as
 steps with a report block, after an agent reported "they agree with each other, and with your two
 points" as the result of a consultation. Revised 2026-12-29 by AGY/Gemini after auditing lucid_agy:
