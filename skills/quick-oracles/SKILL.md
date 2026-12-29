@@ -9,7 +9,7 @@ description: "Runs iterative frontier-model consultations for discussion: flags 
 >
 > We are searching for a new perspective or concepts or insights. Not more of the same or clinging to existing ideas. -- wassname, 2026-11-16
 
-Only you (the host) hold the full project context: the real goal, history, other tracks, and what a detour costs. An oracle sees only one page ([Ought HCH myopia](https://ought.org/updates/2018-12-31-progress-update); [Irving & yams 2026](https://www.lesswrong.com/posts/aGrH2awzv57tZxCze/obstacles-to-scalable-oversight-1)), and good briefing takes iterations. Keep perspective at both ends: brief from the whole problem, iterate the brief when it fails, and decide against the real goal.
+Only you (the host) hold the full project context: the real goal, history, other tracks, and what a detour costs. An oracle sees only the slice in your brief, and decomposed subquestions easily lose their parent context ([Ought HCH myopia](https://ought.org/updates/2018-12-31-progress-update); [Irving & yams 2026](https://www.lesswrong.com/posts/aGrH2awzv57tZxCze/obstacles-to-scalable-oversight-1)). Good briefing takes iterations, so keep perspective at both ends: brief from the whole problem, iterate the brief when it fails, and decide against the real goal.
 
 ## The loop
 
