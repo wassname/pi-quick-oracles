@@ -52,9 +52,10 @@ One page, about 500 words. Request about one page back. Attach source excerpts a
 1. An open question. No list of options to choose from, and no preferred answer.
 2. The real project goal, active loop, and constraints, in the user's words — so readers see what is
    core work vs a side probe.
-3. Observations, separate from interpretation. Include an "already measured" list: every earlier
-   result that bears on the question, with its numbers. Search the journal and the logs for them
-   first. An oracle cannot use what the brief omits.
+3. Observations, separate from interpretation. Describe components neutrally by what they actually do
+   (inputs, sites, numbers) rather than loaded labels that lock in one framing. Include an "already
+   measured" list: every earlier result that bears on the question, with its numbers. Search the
+   journal and the logs for them first. An oracle cannot use what the brief omits.
 4. Evidence against your current view, and the known gaps.
 5. Background claims as hypotheses: "J-lens may be more causal", not "J-lens is causal by
    construction". An oracle repeats a stated framing; it does not test it.
@@ -66,10 +67,11 @@ One page, about 500 words. Request about one page back. Attach source excerpts a
    unscored `BRIEF VENT:` line (or `none`) flagging anything leading, confusing, or missing in the
    brief. COMPREHENSION reads both.
 9. Ask for other ways to see the problem, not for improvements to the current approach: "What
-   would explain these observations if our explanation is wrong?", "How would a different field
-   state this problem?", "Which question should we ask instead?". With several oracles, give each
-   a different position to argue from (for example: a sceptic of the method, a specialist of
-   another field, a reader who assumes a bug).
+   would explain these observations if our explanation is wrong?", "What do all our attempts so far
+   have in common — what axes are we not moving on?", "How would a different field state this
+   problem?", "Which question should we ask instead?". With several oracles, give each a different
+   position to argue from (for example: a sceptic of the method, a specialist of another field, a
+   reader who assumes a bug).
 10. Name the files to read. Tell the oracle not to explore beyond them: an oracle that spends its
    token budget on reading returns no answer.
 
@@ -134,8 +136,9 @@ meet:
 
 - Send each oracle only short attributed claims from the other(s) plus the facts/quotes you checked
   in `VERIFY` — never raw reasoning dumps or your preferred winner.
-- Ask each to state where the other is right, where it disagrees, and the **single crux** where the
-  two views split — one concrete file:line, equation, or cheap check you can inspect directly.
+- Ask each to treat the split as a clash of models, not conclusions: state where the other is right,
+  where it disagrees, and the **single double crux** — one shared if-then statement and concrete
+  file:line, equation, or cheap test that would change either side's mind.
 - If a disagreement turns on a fuzzy term or unstated prediction, pin it down **blind**: ask a fresh
   copy of that oracle what it meant or predicts *without* showing the other oracle's critique, so it
   clarifies its actual claim instead of shifting the definition to fit the reply.
