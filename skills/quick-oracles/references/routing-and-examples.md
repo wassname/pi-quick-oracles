@@ -6,12 +6,12 @@ Read this file when you need a worked example of the report block, when a provid
 
 | # | check | result |
 |:--|:--|:--|
-| 1 | `BRIEF` | `gpt-6-astra`, `kimi-k3` (`slop/briefs/20261116_why_small_gain.md`); my view: `"the gain is small because the labels are few"` (not withheld) |
+| 1 | `BRIEF` | `gpt-6-astra`, `kimi-k3` (`slop/briefs/20261116_why_small_gain.md`); exercises: `none`; my view: `"the gain is small because the labels are few"` (not withheld) |
 | 1 | `ECHO` | new: `none`; refinements: `"use more direction sets"`, `"train for longer"`; split: `none` -> **`FAILED TO BRAINSTORM`** |
 | 1 | `COMPRE` | restatement: astra `"a lens fitted to predict later states"` (wrong: fitted to Qwen's gradient, per `src/lucid3/probe_loss.py:41`); vents: kimi `"brief omits the loss formula and gives only two options to pick from"`; scatter: `none` -> **`FAILED TO INFORM`** |
 | 1 | `VERIFY` | `not checked` |
 | 1 | `REPAIR` | removed diagnosis and option menu; added label formula, real goal, and prior results table; asked `"what would explain this if our explanation is wrong?"`; fresh readers `glm-5.3` (sceptic), `muse-spark-1.3` (control) |
-| 2 | `BRIEF` | `glm-5.3`, `muse-spark-1.3` (`slop/briefs/20261116_why_small_gain_v2.md`); my view: `withheld` |
+| 2 | `BRIEF` | `glm-5.3`, `muse-spark-1.3` (`slop/briefs/20261116_why_small_gain_v2.md`); exercises: `glm: Empiricist`, `muse: Dueling Jargon (Control Theory)`; my view: `withheld` |
 | 2 | `ECHO` | new: glm `"the dose is chosen on 2 items, so the comparison is dominated by dose noise"`; refinements: `none`; split: muse `"evaluation too small to rank methods"` vs glm `"fit is the limit"` -> **`passed`** |
 | 2 | `COMPRE` | restatements: both ok; vents: `none`; scatter: `none` -> **`passed`** |
 | 2 | `VERIFY` | `"dose chosen on 2 items"` vs `outputs/runs/<run>/calibration.json` (`"n_calib=2"`) -> **`holds`** |

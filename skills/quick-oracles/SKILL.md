@@ -47,7 +47,8 @@ return quote_first_summary(replies, verified) + report_block(rounds, decision)
 - Give **observations separate from interpretation**: describe components neutrally (inputs, sites, numbers rather than loaded method labels) and include an **already measured** list from the journal and logs, plus evidence against your current view.
 - Write background claims as hypotheses (`"X may cause Y"`), withhold your diagnosis and other oracles' replies, and mark any quoted user opinions as claims under test.
 - Ask each oracle to: (a) **restate the problem** in its own words first, (b) propose **other ways to see the problem** (*"What would explain this if our explanation is wrong?"*, *"What do all our attempts have in common — what axes are we not moving on?"*, *"How would another field state this?"*), and (c) end with an unscored **`BRIEF VENT:`** line (or `none`) flagging too little context or leading/narrow framing.
-- Name the exact files to read and tell the oracle to stay within them so it does not burn its token budget exploring. With multiple oracles, assign distinct angles or rotate exercises from [references/debate-exercises.md](references/debate-exercises.md).
+- Name the exact files to read and tell the oracle to stay within them so it does not burn its token budget exploring.
+- **Assign at least one concrete exercise from [references/debate-exercises.md](references/debate-exercises.md)** (read it before sending a panel or stuck-problem brief): rotate exercises per participant so they attack the problem from orthogonal lenses, and give any extra concept or Bayesian-science doc to one oracle only.
 
 | leading | neutral |
 |---|---|
@@ -88,7 +89,7 @@ Present generous verbatim quotes (2–3 sentences) of the key oracle claims and 
 
 | # | check | result |
 |:--|:--|:--|
-| 1 | `BRIEF` | `<model A>, <model B>` (`<brief path>`); my view: `<quote \| withheld>`; user views: `<under test \| none>` |
+| 1 | `BRIEF` | `<model A>, <model B>` (`<brief path>`); exercises: `<oracle: name \| none>`; my view: `<quote \| withheld>`; user views: `<under test \| none>` |
 | 1 | `ECHO` | new: `<oracle> "<quote>" \| none`; refinements: `<quote \| none>`; split: `<A> vs <B/me> \| none` -> **`passed \| FAILED TO BRAINSTORM`** |
 | 1 | `COMPRE` | restatement: `<oracle> "<quote>" (ok \| wrong per file:line)`; vents: `<oracle> "<quote>" \| none`; scatter: `<issue \| none>` -> **`passed \| FAILED TO INFORM \| FAILED TO ANCHOR`** |
 | 1 | `VERIFY` | `"<claim>"` vs `<file:line>` (`"<source quote>"`) -> **`holds \| fails \| not checked`** |
