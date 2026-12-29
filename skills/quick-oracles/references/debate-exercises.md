@@ -3,7 +3,7 @@
 > **Status: Beta (not yet empirically tried).**
 > **TODO:** Whenever you try an exercise, record whether it worked or flopped (and why) so we can collect strikes **for (`+`)** and **against (`-`)** each exercise and prune the ones that do not pay off.
 
-An expansive menu of exercises to use in `BRIEF` (Round 1 framing) or `CLASH` (Round 2 discussion) when standard open questions produce echo, vague prose, or stuck thinking.
+Examples of exercises to try in `BRIEF` (Round 1 framing) or `CLASH` (Round 2 discussion) when standard open questions produce echo, vague prose, or stuck thinking. Treat this as a starting menu, not an authoritative list — invent or adapt exercises to fit the project.
 
 **Asymmetric assignment (preserve diversity of thought):**
 - **Rotate exercises per participant** rather than giving the whole panel the same exercise (for example: Oracle A gets *Pseudocode + Empiricist*, Oracle B gets *LaTeX + Information Theory*, Oracle C gets *Bayesian Hypothesis Table*).
