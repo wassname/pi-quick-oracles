@@ -21,10 +21,12 @@ Agreement with the user's stated view is the usual result of a brief that contai
 
 You are the only agent that holds the full project context — the real goal, the history, the other
 tracks, and what a detour costs — so no one else can keep perspective, keep the work on track, or
-write a good brief. An oracle sees only the slice in your brief, and good communication takes a few
-iterations. Keep perspective at both ends: brief from the whole problem instead of only the last
-failed run, iterate the brief when it fails to brainstorm or inform, and weigh every answer against
-the full project before changing course.
+write a good brief. An oracle sees only the slice in your brief (a decomposed subquestion loses its
+parent context; see [Ought's HCH myopia](https://ought.org/updates/2018-12-31-progress-update) and
+[Irving & yams 2026](https://www.lesswrong.com/posts/aGrH2awzv57tZxCze/obstacles-to-scalable-oversight-1)),
+and good communication takes a few iterations. Keep perspective at both ends: brief from the whole
+problem instead of only the last failed run, iterate the brief when it fails to brainstorm or
+inform, and weigh every answer against the full project before changing course.
 
 What counts as new: a different mechanism, a different way to state the problem, a concept from
 another field, or an observation that the current explanation does not predict. What does not
