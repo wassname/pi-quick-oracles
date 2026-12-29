@@ -1,6 +1,7 @@
 # Research Brainstorming & Debate Exercises (Beta)
 
-> **Status: Beta (not yet empirically tried).** Treat this menu as experimental and prune or revise exercises as we observe what actually improves consultations.
+> **Status: Beta (not yet empirically tried).**
+> **TODO:** Whenever you try an exercise, record whether it worked or flopped (and why) so we can collect strikes **for (`+`)** and **against (`-`)** each exercise and prune the ones that do not pay off.
 
 An expansive menu of exercises to use in `BRIEF` (Round 1 framing) or `CLASH` (Round 2 discussion) when standard open questions produce echo, vague prose, or stuck thinking.
 
@@ -63,11 +64,15 @@ Use when `ECHO` fails repeatedly, when the project has looped on one benchmark, 
 | **Goal Factoring / Narrow-Framing Break** *(CFAR; Kahneman 2003)* | Separate the user's real goal from the current proxy/benchmark and ask: *"If we drop the current method and keep only the real goal and hard constraints, what are 3 totally different mechanisms to reach it?"* | Breaks narrow framing around the last failed run. |
 | **Zero-Training / 10-Minute Ceiling** *(CFAR: Resolve Cycles)* | *"You have 10 minutes on one GPU and zero training allowed. What is the sharpest ceiling or feasibility check you would run first?"* | Exposes impossible sites/targets before sinking hours into training. |
 
-## Comparing exercises empirically
+## Comparing exercises empirically (collecting strikes `+` / `-`)
 
-When trying new exercises across consultations, tag the review file with `exercise: <name>` and score four observable outcomes:
+When trying exercises across consultations, tag the review file with `exercises: <oracle: name>` and add a strike (`+` worked / `-` flopped) with a one-line reason below. Score four observable outcomes:
 
 1. **Passed `ECHO` on Round 1?** (new mechanism/framing vs refinements only)
 2. **`BRIEF VENT` yield:** did it expose a real gap or leading bias in the brief?
 3. **Decision impact:** did a **verified** claim change `DECISION` (`adopt` or `reject/defer`) without derailing the main loop?
 4. **Cost:** rounds and tokens spent to reach a verified crux.
+
+| exercise | `+` | `-` | notes |
+|---|---:|---:|---|
+| *(TODO: record first runs here)* | 0 | 0 | — |
