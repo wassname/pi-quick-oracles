@@ -52,7 +52,7 @@ Drawn from scalable oversight / debate research ([Irving & yams 2026](sources/ir
 | **Single Crux Pointer** *(Doubly-Efficient Debate, Brown-Cohen et al. 2024)* | Ban second essays in `CLASH`. Each oracle may point to **one** specific `file:line`, equation, or sub-10-minute measurement where the other model's argument breaks, so the host only has to verify that single node. | Keeps `VERIFY` fast and prevents essay-length debates the host won't read. |
 | **Blind Disambiguation** *(Cross-Examination, Barnes & Christiano 2020)* | When a dispute hinges on a fuzzy term or unstated prediction, ask a **fresh copy** of Oracle A what it meant or predicts on a concrete test case *without* showing Oracle B's critique. | Prevents accidental goalpost-shifting or retroactive redefinition after seeing a rebuttal. |
 | **Prover–Falsifier Split** *(Prover–Estimator, Brown-Cohen et al. 2025)* | Oracle A writes a numbered step-by-step derivation from observations to proposed design. Oracle B is forbidden from proposing a new design; its sole job is to identify the single weakest step and the cheapest falsifier for it. | Stops Oracle B from changing the subject onto its own pet architecture instead of scrutinizing Oracle A's logic. |
-| **2-Round Anonymized Clash + Non-Goals** *(adapted from `council-mode`)* | Add explicit `non-goals` to the brief. In Clash 1, relay up to 5 disputed claims plus `VERIFY` quotes anonymously as `"another advisor"` (no model names). Run Clash 2 *only* if Clash 1 introduced a new verified fact or one side pivoted to a new proposal; stop immediately on convergence or polite committee blending. | Prevents model-family prestige bias, keeps out-of-scope tangents bounded, and lets a genuine Round-2 pivot get cross-examined without turning into an unbounded chat. |
+| **2-Round Anonymized Clash + Non-Goals** *(adapted from [`council-mode`](https://github.com/nicobailon/pi-subagents/blob/main/skills/council-mode/SKILL.md))* | Add explicit `non-goals` to the brief. In Clash 1, relay up to 5 disputed claims plus `VERIFY` quotes anonymously as `"another advisor"` (no model names). Run Clash 2 *only* if Clash 1 introduced a new verified fact or one side pivoted to a new proposal; stop immediately on convergence or polite committee blending. | Prevents model-family prestige bias, keeps out-of-scope tangents bounded, and lets a genuine Round-2 pivot get cross-examined without turning into an unbounded chat. |
 
 ## 5. Unstuck & reframing exercises
 
@@ -77,3 +77,9 @@ When trying exercises across consultations, tag the review file with `exercises:
 | exercise | `+` | `-` | notes |
 |---|---:|---:|---|
 | *(TODO: record first runs here)* | 0 | 0 | — |
+
+## Related council & multi-agent approaches
+
+- [**`pi-subagents` `council-mode`**](https://github.com/nicobailon/pi-subagents/blob/main/skills/council-mode/SKILL.md): bounded 2–3 pass supervisor-mediated advisor council in Pi with `non-goals`, anonymized Pass 2 challenges (`"another advisor"`), resumable `runId`s, and structured JSON decision memos.
+- [**`karpathy/llm-council`**](https://github.com/karpathy/llm-council): 3-stage multi-model council (independent responses -> anonymized peer review/ranking -> chairman synthesis).
+- [**`nicobailon/pi-intercom`**](https://github.com/nicobailon/pi-intercom): peer-to-peer messaging between live Pi sessions (useful for collaborative work; unlike `quick-oracles`, it does not enforce a host-mediated `ECHO`/`COMPRE`/`VERIFY` filter).
