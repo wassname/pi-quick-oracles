@@ -43,7 +43,7 @@ return quote_first_summary(replies, verified) + report_block(rounds, decision)
 ### 1. Write the `BRIEF` (~500 words; request ~500 words back)
 
 - State an **open question** with no option menu and no preferred answer.
-- State the **real project goal, active loop, and constraints** in the user's words so readers see what is core work versus a side probe.
+- State the **real project goal** (the higher-level goal inferred from the user's goals file, edits, and rejections — not just the literal proxy; quote the user's own words beside it, and read the `user-intent` skill if unsure), plus the **active loop and constraints** so readers see core work versus a side probe.
 - Give **observations separate from interpretation**: describe components neutrally (inputs, sites, numbers rather than loaded method labels) and include an **already measured** list from the journal and logs, plus evidence against your current view.
 - Write background claims as hypotheses (`"X may cause Y"`), withhold your diagnosis and other oracles' replies, and mark any quoted user opinions as claims under test.
 - Ask each oracle to: (a) **restate the problem** in its own words first, (b) propose **other ways to see the problem** (for example: *"What would explain this if our explanation is wrong?"*, *"What do all our attempts have in common — what axes are we not moving on?"*, *"How would another field state this?"*), and (c) end with an unscored **`BRIEF VENT:`** line (or `none`) flagging too little context or leading/narrow framing.
