@@ -116,8 +116,10 @@ Read every answer in full, including the confident ones. Check two failure modes
 ### VERIFY
 
 A new claim is not yet a finding. Before you use one, check it against the source, the code or a
-small computation, and record the check. For a disputed claim, send the quotation and the evidence
-to the oracle, request a revised assessment, and check the reply.
+small computation, and record the check. A dense or hand-wavy claim that neither you nor another
+oracle could unpack is still `not checked`, not confirmed — absence of refutation is not evidence
+that it holds. For a disputed claim, send the quotation and the evidence to the oracle, request a
+revised assessment, and check the reply.
 
 ### CLASH: bounded peer discussion (optional, 1 round max)
 
@@ -127,8 +129,11 @@ meet:
 
 - Send each oracle only short attributed claims from the other(s) plus the facts/quotes you checked
   in `VERIFY` — never raw reasoning dumps or your preferred winner.
-- Ask each to state where the other is right, where it disagrees, and what single check or
-  observation would change its mind.
+- Ask each to state where the other is right, where it disagrees, and the **single crux** where the
+  two views split — one concrete file:line, equation, or cheap check you can inspect directly.
+- If a disagreement turns on a fuzzy term or unstated prediction, pin it down **blind**: ask a fresh
+  copy of that oracle what it meant or predicts *without* showing the other oracle's critique, so it
+  clarifies its actual claim instead of shifting the definition to fit the reply.
 - Label this round `CLASH` in the report; it is discussion, not independent evidence.
 
 ### REPAIR
